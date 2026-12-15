@@ -11,10 +11,15 @@
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     theme.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme');
     theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon');
-    document.querySelector('meta[name=theme-color]').content = dark ? '#101622' : '#fbfbf9';
+    document.querySelector('meta[name=theme-color]').content = dark ? '#0b1018' : '#fbfcff';
   }
-  setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
-  theme.onclick = () => setTheme(document.documentElement.dataset.theme !== 'dark');
+  let dark = true;
+  try { dark = localStorage.getItem('theme') !== 'light'; } catch {}
+  setTheme(dark);
+  theme.onclick = () => {
+    setTheme(document.documentElement.dataset.theme !== 'dark');
+    try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch {}
+  };
   const menu = get('menu');
   const nav = get('nav');
   function toggleNav(open) {
@@ -22,7 +27,14 @@
     nav.classList.toggle('expanded', open);
     menu.querySelector('use').setAttribute('href', open ? '#close' : '#bars');
   }
-  menu.onclick = () => toggleNav(!nav.classList.contains('expanded'));
+  menu.onclick = () => {
+    const open = !nav.classList.contains('expanded');
+    toggleNav(open);
+    if (open) nav.querySelector('a').focus({preventScroll:true});
+  };
+  document.addEventListener('focusin', event => {
+    if (!nav.contains(event.target) && event.target !== menu) toggleNav(false);
+  });
   document.addEventListener('click', event => {
     if (!menu.contains(event.target)) toggleNav(false);
   });
@@ -163,46 +175,113 @@
   }
 
   const projects = new Map([['payroll', payroll], ['catalog', catalog], ['ml', ml]]);
-  const titles = { payroll: 'Approval simulator', catalog: 'Sample catalog', ml: 'Model walkthrough' };
-  let current, shareTimer;
+  const viewer = get('viewer');
   const share = get('share');
   const status = share.querySelector('span');
-  function showProject(id) {
-    if (current === id) return;
-    current = id;
-    status.textContent = 'Copy link';
-    for (const name of projects.keys()) get(name).hidden = name !== id;
-    for (const link of document.querySelectorAll('.project-nav a')) {
-      if (link.hash === '#demo-' + id) link.setAttribute('aria-current', 'true');
+  const views = document.querySelectorAll('[data-view]');
+  const sections = Array.from(nav.querySelectorAll('a'), link => get(link.hash.slice(1)));
+  let current, shareTimer, opener;
+  function highlight() {
+    const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+    let section = sections.filter(el => el.getBoundingClientRect().top <= innerHeight*.35).pop();
+    if (bottom) section = get(location.hash === '#education' ? 'education' : 'contact');
+    for (const link of nav.querySelectorAll('a')) {
+      if (link.hash === '#' + section?.id) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     }
-    get('demo-title').textContent = titles[id];
-    get('stage').replaceChildren(get(id + '-demo').content.cloneNode(true));
-    get('source').href = get(id).querySelector('.source').href;
-    get('disclaimer').textContent = id === 'catalog' ? 'Fictional books. Search runs in this browser.' : 'Local simulation. No payments are sent.';
-    projects.get(id)();
-    document.querySelector('.demo').hidden = false;
   }
+  window.addEventListener('scroll', highlight, {passive:true});
+  window.addEventListener('resize', highlight);
+  window.addEventListener('hashchange', highlight);
+  highlight();
+
+  const matchView = hash => /^#(?:(demo)-(payroll|catalog|ml)|(preview)-(payroll|catalog)|(architecture)-(payroll))$/.exec(hash);
+  function showProject(id, view) {
+    const project = get(id);
+    const isDemo = view === 'demo';
+    const isImage = view === 'preview';
+    if (id !== current) {
+      current = id;
+      get('viewer-title').textContent = project.querySelector('h3').textContent;
+      get('source').href = project.querySelector('.source').href;
+      get('stage').replaceChildren(get(id + '-demo').content.cloneNode(true));
+      get('disclaimer').textContent = id === 'catalog' ? 'Fictional books. Search runs in this browser.' : 'Local simulation. No payments are sent.';
+      projects.get(id)();
+    }
+    viewer.dataset.mode = view;
+    get('stage').hidden = !isDemo;
+    get('disclaimer').hidden = !isDemo;
+    get('preview').hidden = !isImage;
+    viewer.querySelector('.art').hidden = view !== 'architecture';
+    if (isImage) {
+      const img = project.querySelector('img');
+      const full = get('preview').querySelector('img');
+      full.src = img.src;
+      full.alt = img.alt;
+      get('original').href = img.src;
+    }
+    viewer.querySelector('.views').hidden = id === 'ml';
+    for (const tab of views) {
+      tab.href = '#' + tab.dataset.view + '-' + id;
+      tab.hidden = !matchView(tab.hash);
+      if (tab.dataset.view === view) tab.setAttribute('aria-current','true');
+      else tab.removeAttribute('aria-current');
+    }
+    status.textContent = 'Copy link';
+    viewer.querySelector('.panel').scrollTop = 0;
+    if (!viewer.open) viewer.showModal();
+  }
+  function route() {
+    const hash = location.hash;
+    if (matchView(hash)) {
+      const [view,id] = hash.slice(1).split('-');
+      if (!viewer.open && !opener) get(id).scrollIntoView({behavior:'instant',block:'center'});
+      showProject(id,view);
+    } else if (viewer.open) {
+      viewer.close();
+      if (opener) opener.focus({preventScroll:true});
+      opener = null;
+    }
+  }
+  // Each project gets a single history entry. Switching views preserves the
+  // running example. Back returns to the same project and scroll position.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || !matchView(link.hash) || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (!viewer.open) {
+      opener = link;
+      history.pushState({project:true},'',link.hash);
+    } else history.replaceState(history.state,'',link.hash);
+    route();
+  });
+  function dismiss() {
+    if (opener && history.state?.project) {
+      history.back();
+    } else {
+      const project = get(current);
+      history.replaceState(null,'','#work');
+      route();
+      project.querySelector('.story .button').focus({preventScroll:true});
+      project.scrollIntoView({behavior:'instant', block:'center'});
+    }
+  }
+  get('dismiss').onclick = dismiss;
+  viewer.oncancel = e => { e.preventDefault(); dismiss(); };
+  viewer.onclick = e => {
+    const rect = viewer.getBoundingClientRect();
+    if (e.target === viewer && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) dismiss();
+  };
   share.onclick = async () => {
-    const url = new URL('#demo-' + current, location.href).href;
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(location.href);
       status.textContent = 'Copied';
       clearTimeout(shareTimer);
       shareTimer = setTimeout(() => { status.textContent = 'Copy link'; }, 2200);
     } catch {
-      window.prompt('Copy the demo link', url);
+      window.prompt('Copy the project link', location.href);
     }
   };
-  function route() {
-    const id = location.hash.slice(6);
-    if (location.hash.startsWith('#demo-') && projects.has(id)) {
-      showProject(id);
-      get('work').scrollIntoView({behavior:'instant'});
-    } else if (!current || location.hash === '#work') {
-      showProject('payroll');
-    }
-  }
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange',route);
   route();
 })();
