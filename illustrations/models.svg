@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="halo" cx="53%" cy="58%" r="70%">
+      <stop stop-color="#4e2489"/><stop offset="1" stop-color="#0a152c"/>
+    </radialGradient>
+    <linearGradient id="beam" x2="1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#dca2ff"/><stop offset="1" stop-color="#8053ff"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#dca2ff" stop-opacity=".54"/><stop offset="1" stop-color="#8053ff" stop-opacity=".18"/>
+    </linearGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r=".8" fill="#dca2ff" opacity=".28"/>
+    </pattern>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <path fill="url(#halo)" d="M0 0h420v215H0z"/>
+  <path fill="url(#dots)" d="M0 0h420v215H0z"/>
+  <g stroke="#b996ff" stroke-opacity=".44">
+    <path d="M85 80 167 51"/>
+    <path d="M85 80 167 85"/>
+    <path d="M85 80 167 119"/>
+    <path d="M85 80 167 153"/>
+    <path d="M85 80 167 187"/>
+    <path d="M85 119 167 51"/>
+    <path d="M85 119 167 85"/>
+    <path d="M85 119 167 119"/>
+    <path d="M85 119 167 153"/>
+    <path d="M85 119 167 187"/>
+    <path d="M85 158 167 51"/>
+    <path d="M85 158 167 85"/>
+    <path d="M85 158 167 119"/>
+    <path d="M85 158 167 153"/>
+    <path d="M85 158 167 187"/>
+    <path d="M167 51 253 68"/>
+    <path d="M167 51 253 102"/>
+    <path d="M167 51 253 136"/>
+    <path d="M167 51 253 170"/>
+    <path d="M167 85 253 68"/>
+    <path d="M167 85 253 102"/>
+    <path d="M167 85 253 136"/>
+    <path d="M167 85 253 170"/>
+    <path d="M167 119 253 68"/>
+    <path d="M167 119 253 102"/>
+    <path d="M167 119 253 136"/>
+    <path d="M167 119 253 170"/>
+    <path d="M167 153 253 68"/>
+    <path d="M167 153 253 102"/>
+    <path d="M167 153 253 136"/>
+    <path d="M167 153 253 170"/>
+    <path d="M167 187 253 68"/>
+    <path d="M167 187 253 102"/>
+    <path d="M167 187 253 136"/>
+    <path d="M167 187 253 170"/>
+    <path d="M253 68 335 96"/>
+    <path d="M253 68 335 142"/>
+    <path d="M253 102 335 96"/>
+    <path d="M253 102 335 142"/>
+    <path d="M253 136 335 96"/>
+    <path d="M253 136 335 142"/>
+    <path d="M253 170 335 96"/>
+    <path d="M253 170 335 142"/>
+  </g>
+  <path stroke="url(#beam)" stroke-width="2" d="m85 119 82 34 86-85 82 28M85 80l82 5 86 51 82 6"/>
+  <g id="nodes" fill="url(#beam)" stroke="#ebe3ff" stroke-width="1.4">
+    <circle cx="85" cy="80" r="8"/>
+    <circle cx="85" cy="119" r="8"/>
+    <circle cx="85" cy="158" r="8"/>
+    <circle cx="167" cy="51" r="8"/>
+    <circle cx="167" cy="85" r="8"/>
+    <circle cx="167" cy="119" r="8"/>
+    <circle cx="167" cy="153" r="8"/>
+    <circle cx="167" cy="187" r="8"/>
+    <circle cx="253" cy="68" r="8"/>
+    <circle cx="253" cy="102" r="8"/>
+    <circle cx="253" cy="136" r="8"/>
+    <circle cx="253" cy="170" r="8"/>
+    <circle cx="335" cy="96" r="8"/>
+    <circle cx="335" cy="142" r="8"/>
+  </g>
+  <use href="#nodes" filter="url(#glow)"/>
+</svg>

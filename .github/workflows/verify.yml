@@ -1,0 +1,14 @@
+name: Portfolio browser checks
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exercise the interactive portfolio in Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/site-check"
+          "$RUNNER_TEMP/site-check/bin/pip" install playwright==1.55.0
+          "$RUNNER_TEMP/site-check/bin/python" tests/portfolio.py

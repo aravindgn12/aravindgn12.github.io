@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="halo" cx="53%" cy="58%" r="70%">
+      <stop stop-color="#064463"/><stop offset="1" stop-color="#0a152c"/>
+    </radialGradient>
+    <linearGradient id="beam" x2="1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#61f4ff"/><stop offset="1" stop-color="#0995e1"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#61f4ff" stop-opacity=".54"/><stop offset="1" stop-color="#0995e1" stop-opacity=".18"/>
+    </linearGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r=".8" fill="#61f4ff" opacity=".28"/>
+    </pattern>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <path fill="url(#halo)" d="M0 0h420v215H0z"/>
+  <path fill="url(#dots)" d="M0 0h420v215H0z"/>
+
+  <g stroke="#58dbf7" stroke-opacity=".33">
+    <path d="m-20 58 335 166M-12 165 325 0M85 220 435 50M121 0l320 160" stroke-dasharray="4 6"/>
+    <path d="m72 135 135-65 135 65-135 68Z"/>
+  </g>
+  <path d="m207 93 111 51-111 56-111-56Z" fill="#19b6db" filter="url(#glow)" opacity=".4"/>
+  <g transform="translate(0 146)" stroke="url(#beam)" stroke-width="1.4">
+    <path d="m116-13 95-44 92 44V4l-93 45-94-45q-8-8 0-17Z" fill="#092840"/>
+    <path d="m210 33 91-44V1l-91 44Z" fill="#a1edff"/>
+    <path d="m116-13 95-44 92 44-93 45Z" fill="#115791"/>
+    <path d="m116-13 95-44 92 44-93 45Z" fill="url(#panel)"/>
+    <path d="m132-5 95-44m-95 48v7m8-3v7"/>
+  </g>
+  <g transform="translate(12 116)" stroke="url(#beam)" stroke-width="1.4">
+    <path d="m116-13 95-44 92 44V4l-93 45-94-45q-8-8 0-17Z" fill="#092840"/>
+    <path d="m210 33 91-44V1l-91 44Z" fill="#a1edff"/>
+    <path d="m116-13 95-44 92 44-93 45Z" fill="#08739f"/>
+    <path d="m116-13 95-44 92 44-93 45Z" fill="url(#panel)"/>
+    <path d="m132-5 95-44m-95 48v7m8-3v7"/>
+  </g>
+  <g transform="translate(-3 86)" stroke="url(#beam)" stroke-width="1.4">
+    <path d="m116-13 95-44 92 44V4l-93 45-94-45q-8-8 0-17Z" fill="#092840"/>
+    <path d="m210 33 91-44V1l-91 44Z" fill="#a1edff"/>
+    <path d="m116-13 95-44 92 44-93 45Z" fill="#089db4"/>
+    <path d="m116-13 95-44 92 44-93 45Z" fill="url(#panel)"/>
+    <path d="m132-5 95-44m-95 48v7m8-3v7"/>
+  </g>
+  <path d="m181 68 56 27m-47-32 38 18" stroke="#d0ffff" stroke-width="3"/>
+  <path d="M244 106v22l8-8 8 1V98" fill="#2dc2f2" stroke="#ccffff"/>
+</svg>
