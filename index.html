@@ -3,27 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aravind Nurandayyanmath's full-stack applications and machine learning projects. Try a payroll simulation, search a book catalog and explore a Transformer decoder.">
-  <meta name="theme-color" content="#080c17">
+  <meta name="description" content="Aravind Nurandayyanmath, backend engineer at Standard Chartered. Java, Spring Boot, payments and interactive software projects.">
+  <meta name="theme-color" content="#fbfbf9">
   <meta name="author" content="Aravind Nurandayyanmath">
   <link rel="canonical" href="https://aravindgn12.github.io/">
   <meta property="og:url" content="https://aravindgn12.github.io/">
   <meta property="og:image" content="https://aravindgn12.github.io/social.png">
-  <meta property="og:image:alt" content="Aravind Nurandayyanmath, full-stack development and machine learning">
+  <meta property="og:image:alt" content="Aravind Nurandayyanmath, backend engineer">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Aravind Nurandayyanmath | Developer portfolio">
-  <meta property="og:description" content="Simulate payroll approvals, search a sample catalog and explore two machine learning models.">
-  <title>Aravind Nurandayyanmath — Developer portfolio</title>
+  <meta property="og:title" content="Aravind Nurandayyanmath | Backend Engineer">
+  <meta property="og:description" content="Java backend engineer at Standard Chartered in Chennai. Explore my work in payments, full-stack applications and machine learning.">
+  <title>Aravind Nurandayyanmath — Backend Engineer</title>
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="portfolio.css">
-  <script defer src="ribbon.js"></script>
+  <script defer src="architecture.js"></script>
   <script defer src="portfolio.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/></symbol>
+  <symbol id="chain" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3M8 16l8-8"/></symbol>
   <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m7-7-7 7-7-7"/></symbol>
@@ -37,99 +41,128 @@
 </svg>
 <header id="top">
   <div class="wrap topbar">
-    <a class="brand" href="#top"><img src="mark.svg" alt="" width="35" height="34">Aravind N.</a>
-    <nav aria-label="Main">
-      <a href="#work">Projects</a><a href="#about">About</a>
-      <button class="icon-button" id="theme" aria-label="Use light theme"><svg><use href="#sun"/></svg></button>
-      <a class="button outlined social linkedin" href="https://www.linkedin.com/in/aravind-nurandayyanmath" aria-label="Aravind on LinkedIn"><svg><use href="#linkedin"/></svg><span>LinkedIn</span><svg><use href="#external"/></svg></a>
-      <a class="button outlined social" href="https://github.com/aravindgn12" aria-label="Aravind on GitHub"><svg><use href="#git"/></svg><span>GitHub</span><svg><use href="#external"/></svg></a>
+    <a class="brand" href="#home" aria-label="Aravind N., home"><img src="mark.svg" alt="" width="34" height="32">Aravind N.</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#experience">Experience</a><a href="#work">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </nav>
+    <div class="tools">
+      <button class="icon-button" id="theme" aria-label="Use dark theme"><svg><use href="#moon"/></svg></button>
+      <a class="button ink" href="Aravind-Nurandayyanmath.pdf" download>Résumé <svg><use href="#download"/></svg></a>
+      <button class="icon-button" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg><use href="#bars"/></svg></button>
+    </div>
   </div>
 </header>
 <main id="main">
-<section class="hero">
-  <div class="wrap hero-inner">
-    <div class="introduction">
-      <p class="eyebrow"><span class="line"></span> Full-stack development &amp; machine learning</p>
-      <h1>Aravind<br><span>Nurandayyanmath</span></h1>
-      <p class="lead">I build web applications with Java and TypeScript, and explore how machine learning models process images and language.</p>
+  <section id="home" class="wrap hero" aria-labelledby="name">
+    <div class="intro" id="about">
+      <div class="eyebrow"><span class="dash"></span> Backend engineer</div>
+      <h1 id="name">Aravind<br>Nurandayyanmath<span>.</span></h1>
+      <p>I build Java and Spring Boot services for direct debit payments at <strong>Standard Chartered</strong> in Chennai, India.</p>
       <div class="actions">
         <a class="button primary" href="#work">Explore projects <svg><use href="#down"/></svg></a>
-        <button class="button outlined" data-open="payroll"><svg><use href="#play"/></svg> Try a demo</button>
+        <a class="link" href="https://www.linkedin.com/in/aravind-nurandayyanmath"><svg><use href="#linkedin"/></svg>LinkedIn <svg class="small"><use href="#external"/></svg></a>
+        <a class="link" aria-label="Aravind on GitHub" href="https://github.com/aravindgn12"><svg><use href="#git"/></svg>GitHub <svg class="small"><use href="#external"/></svg></a>
       </div>
     </div>
-    <div class="art">
-      <canvas id="ribbon" aria-hidden="true"></canvas>
-      <div class="art-controls"><span>Drag to rotate</span>
+    <figure class="art" aria-label="Interactive architecture of the payroll training project">
+      <div id="drawing"></div>
+      <figcaption>
+        <button class="icon-button" id="previous-layer" aria-label="Previous layer"><svg class="reverse"><use href="#forward"/></svg></button>
+        <div aria-live="polite"><strong id="layer-name">Payroll portal</strong><span id="layer-note">Explore the three layers</span></div>
+        <button class="icon-button" id="next-layer" aria-label="Next layer"><svg><use href="#forward"/></svg></button>
         <button class="icon-button" id="motion" aria-label="Pause animation"><svg><use href="#pause"/></svg></button>
-      </div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap section" id="experience">
+    <div class="section-title"><h2>Experience</h2></div>
+    <div class="jobs">
+      <details open>
+        <summary><span class="date">Sep 2025 — Present</span><span class="employer">Standard Chartered</span><span class="role">Backend Engineer</span><span class="plus"></span></summary>
+        <div class="job-body">
+          <p>I work on direct debit services for Singapore, Malaysia and Hong Kong. I build REST APIs in Spring Boot, use Solace for asynchronous messaging and work with Oracle through Spring Data JPA and Hibernate.</p>
+          <p>I also write shared components with MapStruct and Lombok, test with JUnit and review code with my team. I use Kafka for local development and testing.</p>
+          <aside><svg><use href="#award"/></svg><div><strong>Second place · Internal hackathon</strong><span>June 2026</span>
+          <p>Our team of five built a generative AI prototype in a day and a half to help compliance analysts translate documents, find relevant context and draft emails.</p></div></aside>
+        </div>
+      </details>
+      <details>
+        <summary><span class="date">Sep — Nov 2025</span><span class="employer">Payment Initiation System</span><span class="role">Full-stack training project</span><span class="plus"></span></summary>
+        <div class="job-body"><p>I built a payroll application with React and Spring Boot. Operators could import a spreadsheet or enter payments individually. I added duplicate detection, currency handling, role checks and multi-step approvals.</p>
+        <a class="text-link" href="#demo-payroll">Try the approval rules <svg><use href="#forward"/></svg></a></div>
+      </details>
+      <details>
+        <summary><span class="date">Nov — Dec 2023</span><span class="employer">Ravish Systems</span><span class="role">Software Engineering Intern</span><span class="plus"></span></summary>
+        <div class="job-body"><p>During my remote internship, I built a book management application with Angular, Node.js and Express. I connected the interface to REST endpoints and wrote SQL to store and search book records.</p>
+        <a class="text-link" href="#demo-catalog">Search the sample catalog <svg><use href="#forward"/></svg></a></div>
+      </details>
     </div>
-  </div>
-</section>
-<section class="wrap projects" id="work" aria-labelledby="project-heading">
-  <div class="section-head">
-    <div><p class="eyebrow"><span class="line"></span> Portfolio</p><h2 id="project-heading">Selected projects</h2></div>
-    <div class="tabs" role="group" aria-label="Filter projects">
-      <button data-filter="all" aria-pressed="true">All</button>
-      <button data-filter="web" aria-pressed="false">Full-stack</button>
-      <button data-filter="ml" aria-pressed="false">Machine learning</button>
+  </section>
+  <section class="project-area" aria-labelledby="project-title">
+    <div class="wrap" id="work">
+      <div class="section-title"><h2 id="project-title">Selected projects</h2></div>
+      <div class="project-nav" aria-label="Choose an example">
+        <a href="#demo-payroll" aria-current="true">Payroll</a>
+        <a href="#demo-catalog">Book catalog</a>
+        <a href="#demo-ml">Machine learning</a>
+      </div>
+      <div class="project-body">
+        <div class="stories">
+          <article id="payroll">
+            <p class="eyebrow">React · Spring Boot · PostgreSQL</p>
+            <h3>Payroll Approval Portal</h3>
+            <p>How many people should approve a payroll batch? In this training project, the answer changes with the total. Try moving just one rupee above the first threshold.</p>
+            <details><summary>How the API handles approvals<span class="plus"></span></summary>
+            <p>The server calculates the total from individual payments. Each reviewer can approve once. Only the last required approval triggers a simulated debit. A rejection closes the batch without moving the balance.</p>
+            <a class="text-link" href="https://github.com/aravindgn12/payroll-approval-portal/blob/main/backend/src/test/java/com/payrollbackend/WorkflowTest.java">Read the workflow tests <svg><use href="#external"/></svg></a></details>
+            <a class="link source" href="https://github.com/aravindgn12/payroll-approval-portal"><svg><use href="#git"/></svg> View source <svg class="small"><use href="#external"/></svg></a>
+          </article>
+          <article id="catalog">
+            <p class="eyebrow">Angular · Express · MySQL</p>
+            <h3>Book Catalog Manager</h3>
+            <p>One search field covers titles, authors, publishers and publication dates. Search for “2024” or “Blue Press”, then expand a result to see the details.</p>
+            <details><summary>What happens if a save fails?<span class="plus"></span></summary>
+            <p>The Express API inserts a book and its subject details in one MySQL transaction. A failed insert rolls back the entire operation, so readers never see a half-saved book.</p>
+            <a class="text-link" href="https://github.com/aravindgn12/book-catalog-manager/blob/main/database/schema.sql">Inspect the schema <svg><use href="#external"/></svg></a></details>
+            <a class="link source" href="https://github.com/aravindgn12/book-catalog-manager"><svg><use href="#git"/></svg> View source <svg class="small"><use href="#external"/></svg></a>
+          </article>
+          <article id="ml">
+            <p class="eyebrow">Python · PyTorch · TensorFlow</p>
+            <h3>Translation and image classification</h3>
+            <p>What can a Transformer see while it learns to translate? Step through an English-to-Hindi example, or switch to the image classifier to follow a scan through EfficientNetB3.</p>
+            <details><summary>What the tests establish<span class="plus"></span></summary>
+            <p>The translation test changes a future character and checks that earlier predictions stay the same. The image test checks the shape and sum of four class scores with synthetic input. These checks don’t measure translation quality or clinical accuracy.</p></details>
+            <a class="link source" href="https://github.com/aravindgn12/applied-ml-projects"><svg><use href="#git"/></svg> View source <svg class="small"><use href="#external"/></svg></a>
+          </article>
+        </div>
+        <section class="demo" aria-label="Interactive project example" hidden>
+          <div class="demo-head"><strong id="demo-title"></strong><button id="share"><svg><use href="#chain"/></svg><span aria-live="polite">Copy link</span></button></div>
+          <div id="stage"></div>
+          <div class="demo-foot"><span id="disclaimer"></span><a class="text-link" id="source">Code <svg><use href="#external"/></svg></a></div>
+        </section>
+      </div>
+      <noscript>Enable JavaScript to try the examples. All three source repositories are linked above.</noscript>
     </div>
-  </div>
-  <div class="cards">
-    <article data-type="web" id="payroll">
-      <div class="cover"><img src="illustrations/approval.svg" alt=""><span>01 / Full-stack</span></div>
-      <div class="content">
-        <h3>Payroll Approval Portal</h3>
-        <p>See how the amount in a payment batch changes the number of people needed to approve it.</p>
-        <ul class="chips"><li>React</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
-        <div class="links"><button data-open="payroll">Simulate approvals <svg><use href="#forward"/></svg></button>
-        <a href="https://github.com/aravindgn12/payroll-approval-portal" aria-label="Payroll source code"><svg><use href="#git"/></svg> Code</a></div>
-      </div>
-    </article>
-    <article data-type="web" id="catalog">
-      <div class="cover"><img src="illustrations/catalog.svg" alt=""><span>02 / Full-stack</span></div>
-      <div class="content">
-        <h3>Book Catalog Manager</h3>
-        <p>Search by title, author, publisher or date. The full application saves each book and its details in one transaction.</p>
-        <ul class="chips"><li>Angular</li><li>Express</li><li>MySQL</li></ul>
-        <div class="links"><button data-open="catalog">Search catalog <svg><use href="#forward"/></svg></button>
-        <a href="https://github.com/aravindgn12/book-catalog-manager" aria-label="Catalog source code"><svg><use href="#git"/></svg> Code</a></div>
-      </div>
-    </article>
-    <article data-type="ml" id="ml">
-      <div class="cover"><img src="illustrations/models.svg" alt=""><span>03 / Machine learning</span></div>
-      <div class="content">
-        <h3>Applied ML Projects</h3>
-        <p>Follow an image through a classifier or explore how a Transformer hides future characters during training.</p>
-        <ul class="chips"><li>Python</li><li>TensorFlow</li><li>PyTorch</li></ul>
-        <div class="links"><button data-open="ml">Explore models <svg><use href="#forward"/></svg></button>
-        <a href="https://github.com/aravindgn12/applied-ml-projects" aria-label="Machine learning source code"><svg><use href="#git"/></svg> Code</a></div>
-      </div>
-    </article>
-  </div>
-  <noscript>The source links work without JavaScript. Enable JavaScript to use the interactive examples.</noscript>
-</section>
-<section class="wrap about" id="about">
-  <div><p class="eyebrow"><span class="line"></span> About me</p><h2>How I build</h2>
-    <a class="button outlined connect" href="https://www.linkedin.com/in/aravind-nurandayyanmath"><svg><use href="#linkedin"/></svg> Connect on LinkedIn <svg><use href="#external"/></svg></a></div>
-  <div>
-    <p class="about-lead">I like starting with a question I can turn into a test.</p>
-    <p>In the payroll portal, what happens when a batch reaches exactly ₹2,500,000? In a translation model, can changing a future character affect an earlier prediction? Those questions guide how I write the application and what I check in CI.</p>
-    <a class="text-link" href="https://github.com/aravindgn12/payroll-approval-portal/blob/main/backend/src/test/java/com/payrollbackend/WorkflowTest.java">Read the payroll tests <svg><use href="#external"/></svg></a>
-  </div>
-</section>
+  </section>
+  <section class="wrap section" id="education">
+    <div class="section-title"><h2>Education &amp; credentials</h2></div>
+    <div class="qualifications">
+      <div><p class="eyebrow">Aug 2021 — Jul 2025</p><h3>Vellore Institute of Technology</h3><p>B.Tech. in Computer Science and Engineering</p></div>
+      <div><p class="eyebrow">Microsoft Certified</p><h3>Azure Fundamentals</h3><p>AZ-900</p></div>
+    </div>
+    <p class="languages"><strong>Languages</strong> English, Hindi, Kannada, Telugu and Spanish</p>
+  </section>
 </main>
-<footer><div class="wrap"><span>Aravind Nurandayyanmath</span><a href="https://github.com/aravindgn12"><svg><use href="#git"/></svg> @aravindgn12</a><a href="https://www.linkedin.com/in/aravind-nurandayyanmath"><svg><use href="#linkedin"/></svg> LinkedIn</a><a href="#top">Back to top ↑</a></div></footer>
-<dialog id="demo" aria-labelledby="demo-title">
-  <div class="dialog-head">
-    <div><p class="eyebrow" id="demo-label"></p><h2 id="demo-title"></h2></div>
-    <button class="icon-button" id="dismiss" aria-label="Close demo"><svg><use href="#close"/></svg></button>
+<footer id="contact">
+  <div class="wrap">
+    <div class="signoff">
+      <div><h2>Get in touch</h2><p>For questions about my work or potential roles, reach me on LinkedIn.</p></div>
+      <a class="button" href="https://www.linkedin.com/in/aravind-nurandayyanmath"><svg><use href="#linkedin"/></svg> Connect on LinkedIn <svg><use href="#external"/></svg></a>
+    </div>
+    <div class="end"><span>Aravind Nurandayyanmath</span><a href="https://github.com/aravindgn12">GitHub</a><a href="Aravind-Nurandayyanmath.pdf" download>Résumé ↓</a><a href="#home">Back to top ↑</a></div>
   </div>
-  <div id="stage"></div>
-  <div class="dialog-foot">
-    <span id="disclaimer"></span><a class="text-link" id="source">Source <svg><use href="#external"/></svg></a>
-  </div>
-</dialog>
+</footer>
 <template id="payroll-demo">
   <label for="amount">Batch total in INR</label>
   <input type="number" id="amount" min="1" max="999999999" step="1" value="1250000" required>

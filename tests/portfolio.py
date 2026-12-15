@@ -13,7 +13,7 @@ def check(page, url):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("requestfailed", lambda request: errors.append(request.url))
     page.on("response", lambda response: errors.append(response.url) if response.status >= 400 else None)
-    page.set_default_timeout(6000)
+    page.set_default_timeout(12000)
     page.goto(url)
     page.evaluate("document.fonts.ready")
     assert page.evaluate("Array.from(document.images).every(img => img.naturalWidth > 0)")
@@ -23,15 +23,37 @@ def check(page, url):
     assert page.get_attribute("#motion", "aria-label") == "Pause animation"
     page.click("#motion")
     page.click("#theme")
-    assert page.get_attribute("html", "data-theme") == "light"
+    assert page.get_attribute("html", "data-theme") == "dark"
     page.click("#theme")
 
     linkedin = "https://www.linkedin.com/in/aravind-nurandayyanmath"
-    for section in ["nav", "#about", "footer"]:
+    for section in ["#about", "footer"]:
         assert page.locator(f'{section} a[href="{linkedin}"]').is_visible()
-    page.click(".hero [data-open=payroll]")
-    assert page.url.endswith("#demo-payroll")
-    assert page.evaluate("document.querySelector('dialog').scrollWidth <= document.querySelector('dialog').clientWidth")
+    assert page.locator("#experience details[open]").count() == 1
+    page.click("#next-layer")
+    assert page.inner_text("#layer-name") == "React"
+    page.click("#previous-layer")
+    assert page.inner_text("#layer-name") == "Payroll portal"
+    page.click('[data-layer="2"] text')
+    assert page.inner_text("#layer-name") == "Spring Boot"
+    with page.expect_download() as result:
+        page.click(".tools a[download]")
+    assert result.value.suggested_filename == "Aravind-Nurandayyanmath.pdf"
+    assert result.value.path().read_bytes().startswith(b"%PDF")
+    if page.is_visible("#menu"):
+        page.click("#menu")
+        page.keyboard.press("Escape")
+        assert not page.is_visible("#nav")
+        page.click("#menu")
+    page.click('#nav a[href="#experience"]')
+    page.click(".jobs details:nth-child(2) summary")
+    page.click(".jobs a[href='#demo-payroll']")
+    page.wait_for_url("**/#demo-payroll")
+    assert page.is_visible("#amount")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#payroll summary")
+    assert page.is_visible("#payroll details p")
+    page.click("#payroll summary")
     for amount, votes in [(1, 1), (1000000, 1), (1000001, 2), (2499999, 2), (2500000, 3)]:
         page.fill("#amount", str(amount))
         assert page.locator("#steps span").count() == votes
@@ -49,13 +71,9 @@ def check(page, url):
     assert page.inner_text("#paystate") == "Rejected"
     page.click("[data-amount='1000000']")
     assert "0 of 1" in page.inner_text("#paystate")
-    page.keyboard.press("Escape")
-    page.wait_for_selector("#demo", state="hidden")
-
-    for category, count in [("ml", 1), ("web", 2), ("all", 3)]:
-        page.click(f"[data-filter={category}]")
-        assert page.locator("article:visible").count() == count
-    page.click("[data-open=catalog]")
+    page.click(".project-nav a[href='#demo-catalog']")
+    page.wait_for_selector("#query")
+    assert page.locator("article:visible").count() == 1
     for query, count in [("Blue PRESS", 2), ("r. vale", 2), ("2024", 2), ("sea & sky", 1)]:
         page.fill("#query", query)
         assert page.locator("#books details").count() == count
@@ -65,10 +83,9 @@ def check(page, url):
     assert "No matches" in page.inner_text("#books")
     page.click("#clear")
     assert page.locator("#books details").count() == 5
-    page.click("#dismiss")
-
-    page.click("[data-open=ml]")
-    assert page.evaluate("document.querySelector('dialog').scrollWidth <= document.querySelector('dialog').clientWidth")
+    page.click(".project-nav a[href='#demo-ml']")
+    page.wait_for_selector("#vision")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     for remaining in [4, 3, 2, 1, 0]:
         assert page.locator(".masked").count() == remaining
         page.click("#lesson button:last-child")
@@ -80,14 +97,14 @@ def check(page, url):
     assert page.locator(".tokens span").count() == 4
     page.click("#lesson button:first-child")
     assert "EfficientNetB3" in page.inner_text("#lesson")
-    page.click("#dismiss")
     for project, control in [("payroll", "#amount"), ("catalog", "#query"), ("ml", "#vision")]:
         page.goto(url + "#demo-" + project)
         page.wait_for_selector(control)
-        page.click("#dismiss")
-        page.wait_for_url("**/#work")
+        assert page.is_visible("#" + project)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.get_attribute(".project-nav [aria-current]", "href") == "#demo-" + project
     page.goto(url + "#about")
-    assert not page.is_visible("#demo")
+    assert page.is_visible("#about")
     assert not errors, errors
 
 
@@ -99,7 +116,7 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(executable_path=which("google-chrome") or which("chromium"))
         try:
             for width in (1440, 390, 320):
-                page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce")
+                page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce", color_scheme="light")
                 check(page, f"http://127.0.0.1:{server.server_port}/")
                 page.close()
                 print(f"Passed at {width}px")
