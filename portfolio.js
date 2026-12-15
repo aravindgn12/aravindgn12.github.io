@@ -1,30 +1,37 @@
 (() => {
   const get = id => document.getElementById(id);
-  const dialog = get('demo');
   const element = (tag, text, className = '') => {
     const el = document.createElement(tag);
     el.textContent = text;
     el.className = className;
     return el;
   };
-  get('theme').onclick = () => {
-    const light = document.documentElement.dataset.theme !== 'light';
-    document.documentElement.dataset.theme = light ? 'light' : 'dark';
-    get('theme').setAttribute('aria-label', light ? 'Use dark theme' : 'Use light theme');
-    get('theme').querySelector('use').setAttribute('href', light ? '#moon' : '#sun');
-    document.querySelector('meta[name=theme-color]').content = light ? '#f7faff' : '#070b14';
-  };
-
-  const filters = document.querySelectorAll('[data-filter]');
-  for (const button of filters) {
-    button.onclick = () => {
-      const filter = button.dataset.filter;
-      filters.forEach(b => b.setAttribute('aria-pressed', b === button));
-      for (const card of document.querySelectorAll('[data-type]')) {
-        card.hidden = filter !== 'all' && card.dataset.type !== filter;
-      }
-    };
+  const theme = get('theme');
+  function setTheme(dark) {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    theme.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme');
+    theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon');
+    document.querySelector('meta[name=theme-color]').content = dark ? '#101622' : '#fbfbf9';
   }
+  setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+  theme.onclick = () => setTheme(document.documentElement.dataset.theme !== 'dark');
+  const menu = get('menu');
+  const nav = get('nav');
+  function toggleNav(open) {
+    menu.setAttribute('aria-expanded', open);
+    nav.classList.toggle('expanded', open);
+    menu.querySelector('use').setAttribute('href', open ? '#close' : '#bars');
+  }
+  menu.onclick = () => toggleNav(!nav.classList.contains('expanded'));
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) toggleNav(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('expanded')) {
+      toggleNav(false);
+      menu.focus();
+    }
+  });
 
   function payroll() {
     const amount = get('amount');
@@ -139,7 +146,7 @@
       counter.textContent = `${step+1} / ${count}`;
       get('disclaimer').textContent = vision ? 'Educational diagram only. No inference or clinical use.' : 'Training example only. No live translation.';
       const path = vision ? 'brain-tumor-classification' : 'english-hindi-translation';
-      get('source').href = get('ml').querySelector('a').href + '/blob/main/' + path + '/train.py';
+      get('source').href = get('ml').querySelector('.source').href + '/blob/main/' + path + '/train.py';
     }
     for (const tab of [get('language'), get('vision')]) {
       tab.onclick = () => {
@@ -156,57 +163,46 @@
   }
 
   const projects = new Map([['payroll', payroll], ['catalog', catalog], ['ml', ml]]);
-  function openDemo(id) {
-    get('demo-title').textContent = get(id).querySelector('h3').textContent;
-    get('demo-label').textContent = id === 'ml' ? 'Model walkthrough' : 'Interactive example';
+  const titles = { payroll: 'Approval simulator', catalog: 'Sample catalog', ml: 'Model walkthrough' };
+  let current, shareTimer;
+  const share = get('share');
+  const status = share.querySelector('span');
+  function showProject(id) {
+    if (current === id) return;
+    current = id;
+    status.textContent = 'Copy link';
+    for (const name of projects.keys()) get(name).hidden = name !== id;
+    for (const link of document.querySelectorAll('.project-nav a')) {
+      if (link.hash === '#demo-' + id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    get('demo-title').textContent = titles[id];
     get('stage').replaceChildren(get(id + '-demo').content.cloneNode(true));
-    get('source').href = get(id).querySelector('a').href;
-    get('disclaimer').textContent = id === 'catalog' ? 'Fictional books. Search runs in this browser.' : 'Local simulation only. No payments are sent.';
+    get('source').href = get(id).querySelector('.source').href;
+    get('disclaimer').textContent = id === 'catalog' ? 'Fictional books. Search runs in this browser.' : 'Local simulation. No payments are sent.';
     projects.get(id)();
-    if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
+    document.querySelector('.demo').hidden = false;
   }
-
-  let previousHash = '#work';
-  for (const button of document.querySelectorAll('[data-open]')) {
-    button.onclick = () => {
-      previousHash = location.hash;
-      const id = button.dataset.open;
-      history.replaceState(null, '', '#demo-' + id);
-      openDemo(id);
-    };
-  }
-
-  function followLink() {
-    const id = location.hash.slice('#demo-'.length);
-    if (!location.hash.startsWith('#demo-') || !projects.has(id)) {
-      if (dialog.open) dismiss();
-      return;
+  share.onclick = async () => {
+    const url = new URL('#demo-' + current, location.href).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'Copied';
+      clearTimeout(shareTimer);
+      shareTimer = setTimeout(() => { status.textContent = 'Copy link'; }, 2200);
+    } catch {
+      window.prompt('Copy the demo link', url);
     }
-    previousHash = '#work';
-    document.querySelector('[data-filter="all"]').click();
-    get(id).scrollIntoView({ block: 'center', behavior: 'instant' });
-    get(id).querySelector('button').focus({preventScroll: true});
-    openDemo(id);
-  }
-  get('dismiss').onclick = dismiss;
-  dialog.oncancel = event => {
-    event.preventDefault();
-    dismiss();
   };
-  dialog.onclick = event => {
-    const rect = dialog.getBoundingClientRect();
-    if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom)) dismiss();
-  };
-  // Clean up synchronously. A queued close event could otherwise clear a new deep link.
-  function dismiss() {
-    dialog.close();
-    get('stage').replaceChildren();
-    if (location.hash.startsWith('#demo-')) {
-      history.replaceState(null, '', location.pathname + location.search + previousHash);
+  function route() {
+    const id = location.hash.slice(6);
+    if (location.hash.startsWith('#demo-') && projects.has(id)) {
+      showProject(id);
+      get('work').scrollIntoView({behavior:'instant'});
+    } else if (!current || location.hash === '#work') {
+      showProject('payroll');
     }
   }
-  window.addEventListener('hashchange', followLink);
-  followLink();
+  window.addEventListener('hashchange', route);
+  route();
 })();

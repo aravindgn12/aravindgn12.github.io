@@ -26,8 +26,8 @@ python3 -m venv ../portfolio-env
 ../portfolio-env/bin/python tests/portfolio.py
 ```
 
-The browser suite runs on pull requests and checks the demos, direct links, LinkedIn buttons, theme controls and reduced motion behavior at three viewport widths.
+The browser suite runs on pull requests and checks navigation, experience details, the payroll diagram, project demos, direct links, the résumé download, theme controls and reduced motion behavior at three viewport widths.
 
 ## Hosting and assets
 
-GitHub Pages serves the repository root on `main`. The canvas animation, SVG illustrations, styles and scripts are local. The `fonts` directory contains the licenses for Space Grotesk and Manrope.
+GitHub Pages serves the repository root on `main`. The interactive SVG architecture diagram, styles and scripts are served locally. The `fonts` directory contains the licenses for Space Grotesk and Manrope.
