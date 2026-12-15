@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="halo" cx="53%" cy="58%" r="70%">
+      <stop stop-color="#193489"/><stop offset="1" stop-color="#0a152c"/>
+    </radialGradient>
+    <linearGradient id="beam" x2="1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#72daff"/><stop offset="1" stop-color="#4b75fa"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#72daff" stop-opacity=".54"/><stop offset="1" stop-color="#4b75fa" stop-opacity=".18"/>
+    </linearGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r=".8" fill="#72daff" opacity=".28"/>
+    </pattern>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <path fill="url(#halo)" d="M0 0h420v215H0z"/>
+  <path fill="url(#dots)" d="M0 0h420v215H0z"/>
+
+  <g stroke="#75a6ff">
+    <path d="M-2 156h115q16 0 16-16v-17q0-14 16-14h137q15 0 15-15v-8q0-14 16-14h110" stroke-dasharray="5 6"/>
+    <path d="M-5 90h55q20 0 20 21v44m275-83v50q0 22 20 22h60" opacity=".4"/>
+    <circle cx="210" cy="109" r="76" opacity=".52" stroke-dasharray="2 6"/>
+    <circle cx="210" cy="109" r="65" opacity=".36"/>
+  </g>
+  <g fill="#0e2854" stroke="url(#beam)" stroke-width="1.5">
+    <rect x="53" y="130" width="52" height="52" rx="14"/>
+    <rect x="319" y="46" width="52" height="52" rx="14"/>
+  </g>
+  <g stroke="#acefff" stroke-width="2.5">
+    <path d="M69 146h20m-20 10h20m-20 10h12M335 82v-7m10 7V62m10 20V68"/>
+  </g>
+  <circle cx="210" cy="109" r="53" fill="#327fff" opacity=".82" filter="url(#glow)"/>
+  <path d="m210 54 47 18v34q0 37-47 59-47-22-47-59V72Z" stroke="url(#beam)" stroke-width="2" fill="#1643a9"/>
+  <path d="m210 62 39 15v29q0 32-39 50-39-18-39-50V77Z" stroke="#7acbff" fill="url(#panel)"/>
+  <path d="m189 107 14 14 28-30" stroke="#dcfeff" stroke-width="7"/>
+  <g fill="#b2edff"><circle cx="129" cy="132" r="3"/><circle cx="297" cy="91" r="3"/></g>
+</svg>
